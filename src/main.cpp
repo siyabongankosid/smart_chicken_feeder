@@ -32,7 +32,7 @@ int   lowLevelThreshold = 15;   // auto-refill trigger %
 unsigned long lastSettingsFetch  = 0;
 unsigned long lastLevelPost      = 0;
 unsigned long lastDispenseTime   = 0;
-const unsigned long SETTINGS_INTERVAL = 60000;  // fetch settings every 60s
+const unsigned long SETTINGS_INTERVAL = 10000;  // fetch settings every 60s
 const unsigned long LEVEL_INTERVAL    = 30000;  // post level every 30s
 const unsigned long DISPENSE_COOLDOWN = 300000; // 5 min between dispenses
 bool dispensedRecently = false;
@@ -274,8 +274,8 @@ void dispenseFood(int durationSeconds, const char* trigger) {
 // 0 cm  = full  (100%)
 // 30 cm = empty (0%)
 float distanceTofoodLevelPercent(long cm) {
-  const int EMPTY_CM = 30;
-  const int FULL_CM  = 0;
+  const int EMPTY_CM = 80;
+  const int FULL_CM  = 5;
   float percent = 100.0 - ((float)(cm - FULL_CM) / (EMPTY_CM - FULL_CM) * 100.0);
   if (percent < 0)   percent = 0;
   if (percent > 100) percent = 100;
